@@ -104,7 +104,7 @@ THEMES = {
     "dark_mode.svg": {"ascii": "#c9d1d9", "key": "#ffa657", "value": "#a5d6ff",
                       "dots": "#616e7f", "text": "#c9d1d9"},
     "light_mode.svg": {"ascii": "#24292f", "key": "#953800", "value": "#0a3069",
-                       "dots": "#6e7781", "text": "#24292f", "invert": True},
+                       "dots": "#6e7781", "text": "#24292f", "ascii_file": "ascii-light.txt"},
 }
 RAMP = " .`',:;-~+=!/(|ilI1tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
 INVERT = {c: RAMP[len(RAMP) - 1 - i] for i, c in enumerate(RAMP)}
@@ -147,8 +147,6 @@ def build_svg(ascii_lines, infos, theme):
     out.append("</defs>")
     out.append('<text xml:space="preserve" font-size="8px">')
     for i, art in enumerate(ascii_lines):
-        if theme.get("invert"):
-            art = "".join(INVERT.get(c, c) for c in art).rstrip()
         y = a_top + i * a_lh
         out.append(f'<tspan x="{ascii_x}" y="{y}" class="ascii">{esc(art)}</tspan>')
     out.append('</text>')
@@ -197,8 +195,12 @@ def main():
     stats = fetch_stats()
     infos = info_lines(stats)
     for fname, theme in THEMES.items():
+        lines = ascii_lines
+        if theme.get("ascii_file"):
+            with open(os.path.join(HERE, theme["ascii_file"])) as f:
+                lines = [ln.rstrip("\n") for ln in f]
         with open(os.path.join(HERE, fname), "w") as f:
-            f.write(build_svg(ascii_lines, infos, theme))
+            f.write(build_svg(lines, infos, theme))
     print("Updated SVGs with stats:", stats)
 
 if __name__ == "__main__":
