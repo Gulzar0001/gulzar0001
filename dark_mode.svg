@@ -30,7 +30,7 @@
 <clipPath id="line29"><rect x="448" y="595" width="0" height="20"><animate attributeName="width" from="0" to="540" dur="0.45s" begin="11.42s" fill="freeze"/></rect></clipPath>
 <clipPath id="line30"><rect x="448" y="615" width="0" height="20"><animate attributeName="width" from="0" to="540" dur="0.45s" begin="11.80s" fill="freeze"/></rect></clipPath>
 </defs>
-<text xml:space="preserve" font-size="6.2px" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="1.2s" begin="0s" fill="freeze"/>
+<text xml:space="preserve" font-size="6.2px">
 <tspan x="15" y="64.0" class="ascii">                                      rxUt+1JzvXt1/uitvj</tspan>
 <tspan x="15" y="71.6" class="ascii">                               uJo%YchaCzq$$@oqLQvnfUZZQZWhdZCrI</tspan>
 <tspan x="15" y="79.2" class="ascii">                            nvhMLX((|=/fJOYr!~;'';==+~;~(II1unQpbbqqXj</tspan>
@@ -129,7 +129,7 @@
 <text xml:space="preserve" clip-path="url(#line25)"><tspan x="450" y="530"><tspan class="key">Contact.LinkedIn</tspan><tspan class="text">: </tspan><tspan class="dots">...............</tspan><tspan class="text"> </tspan><tspan class="value">muhammad-gulzar-yahya</tspan></tspan></text>
 <text xml:space="preserve" clip-path="url(#line27)"><tspan x="450" y="570" class="text">GitHub Stats:</tspan></text>
 <text xml:space="preserve" clip-path="url(#line28)"><tspan x="450" y="590"><tspan class="key">Repos</tspan><tspan class="text">: </tspan><tspan class="dots">..................</tspan><tspan class="text"> </tspan><tspan class="value">10</tspan><tspan class="text"> | </tspan><tspan class="key">Stars</tspan><tspan class="text">: </tspan><tspan class="dots">...............</tspan><tspan class="text"> </tspan><tspan class="value">0</tspan></tspan></text>
-<text xml:space="preserve" clip-path="url(#line29)"><tspan x="450" y="610"><tspan class="key">Commits</tspan><tspan class="text">: </tspan><tspan class="dots">................</tspan><tspan class="text"> </tspan><tspan class="value">36</tspan><tspan class="text"> | </tspan><tspan class="key">Followers</tspan><tspan class="text">: </tspan><tspan class="dots">...........</tspan><tspan class="text"> </tspan><tspan class="value">1</tspan></tspan></text>
+<text xml:space="preserve" clip-path="url(#line29)"><tspan x="450" y="610"><tspan class="key">Commits</tspan><tspan class="text">: </tspan><tspan class="dots">................</tspan><tspan class="text"> </tspan><tspan class="value">37</tspan><tspan class="text"> | </tspan><tspan class="key">Followers</tspan><tspan class="text">: </tspan><tspan class="dots">...........</tspan><tspan class="text"> </tspan><tspan class="value">1</tspan></tspan></text>
 <text xml:space="preserve" clip-path="url(#line30)"><tspan x="450" y="630"><tspan class="key">Lines of Code</tspan><tspan class="text">: </tspan><tspan class="dots">...........</tspan><tspan class="text"> </tspan><tspan class="value">396,714 ( 397,320++, 606-- )</tspan></tspan></text>
 <rect x="450" y="637" width="9" height="16" class="ascii" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="1s" begin="12.18s" repeatCount="indefinite"/></rect>
 </svg>

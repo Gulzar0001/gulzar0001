@@ -145,11 +145,7 @@ def build_svg(ascii_lines, infos, theme):
             f'begin="{begin:.2f}s" fill="freeze"/></rect></clipPath>'
         )
     out.append("</defs>")
-    out.append(
-        '<text xml:space="preserve" font-size="6.2px" opacity="0">'
-        '<animate attributeName="opacity" from="0" to="1" dur="1.2s" '
-        'begin="0s" fill="freeze"/>'
-    )
+    out.append('<text xml:space="preserve" font-size="6.2px">')
     for i, art in enumerate(ascii_lines):
         if theme.get("invert"):
             art = "".join(INVERT.get(c, c) for c in art).rstrip()
