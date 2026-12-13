@@ -103,8 +103,8 @@ def info_lines(s):
 THEMES = {
     "dark_mode.svg": {"ascii": "#c9d1d9", "key": "#ffa657", "value": "#a5d6ff",
                       "dots": "#616e7f", "text": "#c9d1d9"},
-    "light_mode.svg": {"ascii": "#24292f", "key": "#953800", "value": "#0a3069",
-                       "dots": "#6e7781", "text": "#24292f", "ascii_file": "ascii-light.txt"},
+    "light_mode.svg": {"ascii": "#c9d1d9", "key": "#ffa657", "value": "#a5d6ff",
+                       "dots": "#616e7f", "text": "#c9d1d9"},
 }
 RAMP = " .`',:;-~+=!/(|ilI1tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
 INVERT = {c: RAMP[len(RAMP) - 1 - i] for i, c in enumerate(RAMP)}
@@ -130,6 +130,7 @@ def build_svg(ascii_lines, infos, theme):
         f'.value{{fill:{theme["value"]}}} .dots{{fill:{theme["dots"]}}} '
         f'.text{{fill:{theme["text"]}}}',
         "</style>",
+        f'<rect width="985" height="{height}" rx="10" fill="#0d1117"/>',
     ]
     # typing animation: each info line is revealed by a widening clip rect
     out.append("<defs>")
