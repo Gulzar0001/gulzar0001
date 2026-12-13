@@ -130,26 +130,44 @@ def build_svg(ascii_lines, infos, theme):
         f'.value{{fill:{theme["value"]}}} .dots{{fill:{theme["dots"]}}} '
         f'.text{{fill:{theme["text"]}}}',
         "</style>",
-        '<text xml:space="preserve" font-size="6.2px">',
     ]
+    # typing animation: each info line is revealed by a widening clip rect
+    out.append("<defs>")
+    for i, item in enumerate(infos):
+        if item is None:
+            continue
+        y = top + i * lh
+        begin = 0.4 + i * 0.38
+        out.append(
+            f'<clipPath id="line{i}"><rect x="{info_x - 2}" y="{y - 15}" '
+            f'width="0" height="20">'
+            f'<animate attributeName="width" from="0" to="540" dur="0.45s" '
+            f'begin="{begin:.2f}s" fill="freeze"/></rect></clipPath>'
+        )
+    out.append("</defs>")
+    out.append(
+        '<text xml:space="preserve" font-size="6.2px" opacity="0">'
+        '<animate attributeName="opacity" from="0" to="1" dur="1.2s" '
+        'begin="0s" fill="freeze"/>'
+    )
     for i, art in enumerate(ascii_lines):
         if theme.get("invert"):
             art = "".join(INVERT.get(c, c) for c in art).rstrip()
         y = a_top + i * a_lh
         out.append(f'<tspan x="{ascii_x}" y="{y}" class="ascii">{esc(art)}</tspan>')
-    out.append('</text><text xml:space="preserve">')
+    out.append('</text>')
     for i, item in enumerate(infos):
         if item is None:
             continue
         y = top + i * lh
         if item[0] in ("header", "dashes"):
-            out.append(f'<tspan x="{info_x}" y="{y}" class="text">{esc(item[1])}</tspan>')
+            body = f'<tspan x="{info_x}" y="{y}" class="text">{esc(item[1])}</tspan>'
         elif item[0] == "stat2":
             _, k1, v1, k2, v2 = item
             left_w = 28
             d1 = "." * max(1, left_w - len(k1) - len(v1) - 3)
             d2 = "." * max(1, WIDTH - left_w - 3 - len(k2) - len(v2) - 3)
-            out.append(
+            body = (
                 f'<tspan x="{info_x}" y="{y}"><tspan class="key">{esc(k1)}</tspan>'
                 f'<tspan class="text">: </tspan><tspan class="dots">{d1}</tspan>'
                 f'<tspan class="text"> </tspan><tspan class="value">{esc(v1)}</tspan>'
@@ -159,12 +177,22 @@ def build_svg(ascii_lines, infos, theme):
             )
         else:
             key, dots, value = item
-            out.append(
+            body = (
                 f'<tspan x="{info_x}" y="{y}"><tspan class="key">{esc(key)}</tspan>'
                 f'<tspan class="text">: </tspan><tspan class="dots">{dots}</tspan>'
                 f'<tspan class="text"> </tspan><tspan class="value">{esc(value)}</tspan></tspan>'
             )
-    out += ["</text>", "</svg>"]
+        out.append(f'<text xml:space="preserve" clip-path="url(#line{i})">{body}</text>')
+    # blinking terminal cursor after the last line
+    cursor_y = top + len(infos) * lh - 13
+    cursor_begin = 0.4 + len(infos) * 0.38
+    out.append(
+        f'<rect x="{info_x}" y="{cursor_y}" width="9" height="16" '
+        f'class="ascii" opacity="0">'
+        f'<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" '
+        f'dur="1s" begin="{cursor_begin:.2f}s" repeatCount="indefinite"/></rect>'
+    )
+    out += ["</svg>"]
     return "\n".join(out)
 
 def main():
