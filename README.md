@@ -4,6 +4,14 @@
   <img alt="Muhammad Gulzar — GitHub Profile" src="dark_mode.svg">
 </picture>
 
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=FFA657&center=true&vCenter=true&width=650&lines=ML%2FAI+Engineer;Computer+Vision+%26+YOLO;Web+Developer;SEO+%E2%80%94+Technical%2C+Local+%26+AI+Search" alt="Typing SVG" />
+</p>
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=gulzar0001&label=Profile%20views&color=ffa657&style=flat" alt="Profile views" />
+</p>
+
 ---
 
 ### 🛠️ Tech Stack
@@ -72,3 +80,15 @@ Alongside software, I work in SEO — technical, local and AI search (GEO/AEO). 
   <img src="https://github-readme-stats.vercel.app/api?username=gulzar0001&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub Stats" />
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=gulzar0001&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" />
 </p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com/?user=gulzar0001&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
+</p>
+
+### 🐍 Contribution Snake
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gulzar0001/gulzar0001/output/github-contribution-grid-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gulzar0001/gulzar0001/output/github-contribution-grid-snake.svg">
+  <img alt="Contribution snake animation" src="https://raw.githubusercontent.com/gulzar0001/gulzar0001/output/github-contribution-grid-snake.svg">
+</picture>
