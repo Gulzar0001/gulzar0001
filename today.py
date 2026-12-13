@@ -116,15 +116,15 @@ def esc(t):
 def build_svg(ascii_lines, infos, theme):
     lh = 20            # info line height
     top = 30
-    ascii_x, info_x = 15, 450
+    ascii_x, info_x = 10, 560
     info_height = top + len(infos) * lh + 15
-    a_lh = 7.6          # ascii line height (smaller font = more detail)
+    a_lh = 9.6          # ascii line height (smaller font = more detail)
     ascii_height = len(ascii_lines) * a_lh
     height = max(info_height, ascii_height + 30)
     a_top = (height - ascii_height) // 2 + 9
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="985" height="{height}" '
-        f'viewBox="0 0 985 {height}" font-family="Consolas,Menlo,monospace" font-size="16px">',
+        f'viewBox="0 0 985 {height}" font-family="Consolas,Menlo,monospace" font-size="12px">',
         "<style>",
         f'.ascii{{fill:{theme["ascii"]}}} .key{{fill:{theme["key"]}}} '
         f'.value{{fill:{theme["value"]}}} .dots{{fill:{theme["dots"]}}} '
@@ -141,11 +141,11 @@ def build_svg(ascii_lines, infos, theme):
         out.append(
             f'<clipPath id="line{i}"><rect x="{info_x - 2}" y="{y - 15}" '
             f'width="0" height="20">'
-            f'<animate attributeName="width" from="0" to="540" dur="0.45s" '
+            f'<animate attributeName="width" from="0" to="420" dur="0.45s" '
             f'begin="{begin:.2f}s" fill="freeze"/></rect></clipPath>'
         )
     out.append("</defs>")
-    out.append('<text xml:space="preserve" font-size="6.2px">')
+    out.append('<text xml:space="preserve" font-size="8px">')
     for i, art in enumerate(ascii_lines):
         if theme.get("invert"):
             art = "".join(INVERT.get(c, c) for c in art).rstrip()
